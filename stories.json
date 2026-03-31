@@ -1,0 +1,901 @@
+{
+  "generated_at": "2026-03-31T07:56:03.626Z",
+  "generated_by": "story-teller",
+  "domains": [
+    {
+      "name": "article-management",
+      "display_name": "Gestion des articles",
+      "stories": [
+        {
+          "id": "story-controller-CreateArticleController",
+          "title": "Publier un nouvel article",
+          "persona": "utilisateur authentifié",
+          "action": "créer un nouvel article en fournissant un titre, une description et un corps",
+          "benefit": "partager mon contenu avec la communauté de la plateforme",
+          "source": {
+            "type": "controller",
+            "name": "CreateArticleController",
+            "source_file": "/input/src/Controller/Article/CreateArticleController.php"
+          },
+          "test_files": [
+            "/output/test/articles/create-article.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "POST /api/articles avec données valides crée l'article et retourne 201",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Une requête non authentifiée sur POST /api/articles est rejetée avec 403",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Un payload incomplet (titre, description ou corps manquant) retourne une erreur de validation",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-DeleteArticleController",
+          "title": "Supprimer un article dont je suis l'auteur",
+          "persona": "auteur",
+          "action": "supprimer un de mes articles via son slug",
+          "benefit": "retirer du contenu obsolète ou incorrect que j'ai publié",
+          "source": {
+            "type": "controller",
+            "name": "DeleteArticleController",
+            "source_file": "/input/src/Controller/Article/DeleteArticleController.php"
+          },
+          "test_files": [
+            "/output/test/articles/delete-article.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "DELETE /api/articles/{slug} par l'auteur supprime l'article et retourne 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Un utilisateur qui n'est pas l'auteur reçoit une erreur 403",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "L'article est effectivement retiré de la base de données après suppression",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-FavoriteArticleController",
+          "title": "Ajouter un article à mes favoris",
+          "persona": "utilisateur authentifié",
+          "action": "marquer un article comme favori via son slug",
+          "benefit": "retrouver facilement les articles qui m'intéressent",
+          "source": {
+            "type": "controller",
+            "name": "FavoriteArticleController",
+            "source_file": "/input/src/Controller/Article/FavoriteArticleController.php"
+          },
+          "test_files": [
+            "/output/test/articles/favorite-article.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "POST /api/articles/{slug}/favorite par un utilisateur authentifié ajoute l'article aux favoris et retourne 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Ajouter un article déjà en favori est idempotent (pas d'erreur ni de doublon)",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Une requête non authentifiée sur POST /api/articles/{slug}/favorite est rejetée",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-UnfavoriteArticleController",
+          "title": "Retirer un article de mes favoris",
+          "persona": "utilisateur authentifié",
+          "action": "supprimer un article de ma liste de favoris via son slug",
+          "benefit": "maintenir une liste de favoris à jour correspondant à mes intérêts actuels",
+          "source": {
+            "type": "controller",
+            "name": "UnfavoriteArticleController",
+            "source_file": "/input/src/Controller/Article/UnfavoriteArticleController.php"
+          },
+          "test_files": [
+            "/output/test/articles/unfavorite-article.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "DELETE /api/articles/{slug}/favorite retire l'article des favoris pour l'utilisateur authentifié",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "La réponse retourne le payload complet de l'article mis à jour (avec le nouveau compteur de favoris)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-GetArticlesListController",
+          "title": "Parcourir la liste des articles avec filtres",
+          "persona": "visiteur",
+          "action": "consulter la liste paginée des articles en filtrant par tag, auteur ou utilisateur ayant mis en favori",
+          "benefit": "découvrir du contenu pertinent sans avoir à me connecter",
+          "source": {
+            "type": "controller",
+            "name": "GetArticlesListController",
+            "source_file": "/input/src/Controller/Article/GetArticlesListController.php"
+          },
+          "test_files": [
+            "/output/test/articles/get-articles-list.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "GET /api/articles est accessible sans authentification et retourne 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Le paramètre de requête ?tag= filtre les articles par tag",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Le paramètre de requête ?author= filtre les articles par auteur",
+              "implemented": false
+            },
+            {
+              "id": "ac-004",
+              "description": "Le paramètre de requête ?favorited= filtre les articles mis en favori par un utilisateur donné",
+              "implemented": false
+            },
+            {
+              "id": "ac-005",
+              "description": "Les paramètres ?limit= et ?offset= permettent de paginer les résultats",
+              "implemented": false
+            },
+            {
+              "id": "ac-006",
+              "description": "La réponse inclut le nombre total d'articles correspondant aux filtres",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "medium",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-GetArticlesFeedController",
+          "title": "Consulter mon fil d'actualités personnalisé",
+          "persona": "utilisateur authentifié",
+          "action": "accéder à un flux d'articles publiés uniquement par les auteurs que je suis",
+          "benefit": "rester informé des publications des personnes qui m'intéressent sans bruit superflu",
+          "source": {
+            "type": "controller",
+            "name": "GetArticlesFeedController",
+            "source_file": "/input/src/Controller/Article/GetArticlesFeedController.php"
+          },
+          "test_files": [
+            "/output/test/articles/get-articles-feed.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "GET /api/articles/feed retourne uniquement les articles des auteurs suivis par l'utilisateur connecté",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "La pagination (limit/offset) fonctionne correctement sur le feed",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Un accès non authentifié à GET /api/articles/feed est refusé",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "medium",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-GetOneArticleController",
+          "title": "Consulter le détail d'un article",
+          "persona": "visiteur",
+          "action": "lire un article complet en accédant à son slug",
+          "benefit": "obtenir toutes les informations d'un article sans avoir à me connecter",
+          "source": {
+            "type": "controller",
+            "name": "GetOneArticleController",
+            "source_file": "/input/src/Controller/Article/GetOneArticleController.php"
+          },
+          "test_files": [
+            "/output/test/articles/get-one-article.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "GET /api/articles/{slug} retourne l'article correspondant au slug avec 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Un slug inconnu retourne une erreur 404",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "L'endpoint est accessible publiquement sans authentification",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-UpdateArticleController",
+          "title": "Modifier un article existant",
+          "persona": "auteur",
+          "action": "mettre à jour partiellement le titre, la description ou le corps d'un de mes articles",
+          "benefit": "corriger ou enrichir mon contenu après publication",
+          "source": {
+            "type": "controller",
+            "name": "UpdateArticleController",
+            "source_file": "/input/src/Controller/Article/UpdateArticleController.php"
+          },
+          "test_files": [
+            "/output/test/articles/update-article.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "PUT /api/articles/{slug} par l'auteur met à jour l'article et retourne 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Un utilisateur non auteur reçoit une erreur 403",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "La validation de formulaire rejette les champs obligatoires vides",
+              "implemented": false
+            },
+            {
+              "id": "ac-004",
+              "description": "Le slug est automatiquement régénéré lorsque le titre est modifié",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "medium",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-Article",
+          "title": "Garantir l'intégrité des données d'un article",
+          "persona": "système",
+          "action": "valider et persister les données d'un article avec ses contraintes métier",
+          "benefit": "assurer la cohérence des articles en base de données et la qualité des données exposées par l'API",
+          "source": {
+            "type": "entity",
+            "name": "Article",
+            "source_file": "/input/src/Entity/Article.php"
+          },
+          "test_files": [
+            "/output/test/models/article.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "Le champ 'title' ne peut pas être vide (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Le champ 'description' ne peut pas être vide (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Le champ 'body' ne peut pas être vide (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-004",
+              "description": "Le 'slug' doit être unique en base de données (UniqueEntity)",
+              "implemented": false
+            },
+            {
+              "id": "ac-005",
+              "description": "Le slug est auto-généré depuis le titre via Gedmo Sluggable",
+              "implemented": false
+            },
+            {
+              "id": "ac-006",
+              "description": "Un article est associé à un seul auteur (ManyToOne → User)",
+              "implemented": false
+            },
+            {
+              "id": "ac-007",
+              "description": "Un article peut être associé à plusieurs tags (ManyToMany → Tag, cascade persist)",
+              "implemented": false
+            },
+            {
+              "id": "ac-008",
+              "description": "Un article peut être mis en favori par plusieurs utilisateurs (ManyToMany → User via favoritedBy)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "high",
+          "feedback_history": []
+        }
+      ]
+    },
+    {
+      "name": "comment-management",
+      "display_name": "Gestion des commentaires",
+      "stories": [
+        {
+          "id": "story-controller-CreateCommentController",
+          "title": "Poster un commentaire sur un article",
+          "persona": "utilisateur authentifié",
+          "action": "ajouter un commentaire textuel à un article existant",
+          "benefit": "interagir avec les auteurs et la communauté autour d'un contenu",
+          "source": {
+            "type": "controller",
+            "name": "CreateCommentController",
+            "source_file": "/input/src/Controller/Comment/CreateCommentController.php"
+          },
+          "test_files": [
+            "/output/test/comments/create-comment.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "POST /api/articles/{slug}/comments avec un corps non vide crée le commentaire et retourne 201",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Un corps de commentaire vide est rejeté par la validation",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Une requête non authentifiée retourne une erreur 403",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-DeleteCommentController",
+          "title": "Supprimer un de mes commentaires",
+          "persona": "auteur",
+          "action": "supprimer un commentaire dont je suis l'auteur sur un article donné",
+          "benefit": "retirer une réaction ou une contribution que je souhaite effacer",
+          "source": {
+            "type": "controller",
+            "name": "DeleteCommentController",
+            "source_file": "/input/src/Controller/Comment/DeleteCommentController.php"
+          },
+          "test_files": [
+            "/output/test/comments/delete-comment.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "DELETE /api/articles/{slug}/comments/{id} par l'auteur du commentaire retourne 204 No Content",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Un utilisateur non auteur du commentaire reçoit une erreur 403",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Le commentaire est effectivement supprimé de la base de données",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-GetCommentsListController",
+          "title": "Lire les commentaires d'un article",
+          "persona": "visiteur",
+          "action": "consulter la liste de tous les commentaires associés à un article",
+          "benefit": "suivre les échanges de la communauté autour d'un contenu sans avoir à me connecter",
+          "source": {
+            "type": "controller",
+            "name": "GetCommentsListController",
+            "source_file": "/input/src/Controller/Comment/GetCommentsListController.php"
+          },
+          "test_files": [
+            "/output/test/comments/get-comments-list.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "GET /api/articles/{slug}/comments retourne la liste des commentaires publiquement sans authentification",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Seuls les commentaires appartenant à l'article demandé sont inclus dans la réponse",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Un slug d'article inconnu retourne une erreur 404",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-Comment",
+          "title": "Garantir l'intégrité des données d'un commentaire",
+          "persona": "système",
+          "action": "valider et persister les données d'un commentaire avec ses contraintes métier",
+          "benefit": "assurer que chaque commentaire est non vide et correctement rattaché à un article et un auteur",
+          "source": {
+            "type": "entity",
+            "name": "Comment",
+            "source_file": "/input/src/Entity/Comment.php"
+          },
+          "test_files": [
+            "/output/test/models/comment.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "Le champ 'body' ne peut pas être vide (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Un commentaire est associé à un auteur (ManyToOne → User)",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Un commentaire est rattaché à un article (ManyToOne → Article)",
+              "implemented": false
+            },
+            {
+              "id": "ac-004",
+              "description": "Les horodatages (createdAt, updatedAt) sont gérés automatiquement via Gedmo Timestampable",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        }
+      ]
+    },
+    {
+      "name": "profile-management",
+      "display_name": "Gestion des profils",
+      "stories": [
+        {
+          "id": "story-controller-GetProfileController",
+          "title": "Consulter le profil public d'un utilisateur",
+          "persona": "visiteur",
+          "action": "afficher le profil d'un utilisateur en recherchant par son nom d'utilisateur",
+          "benefit": "découvrir les auteurs de la plateforme et leurs informations sans avoir à me connecter",
+          "source": {
+            "type": "controller",
+            "name": "GetProfileController",
+            "source_file": "/input/src/Controller/Profile/GetProfileController.php"
+          },
+          "test_files": [
+            "/output/test/profiles/get-profile.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "GET /api/profiles/{username} retourne les données du profil pour un username existant avec 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Un username inconnu retourne une erreur 404",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-FollowProfileController",
+          "title": "Suivre un utilisateur",
+          "persona": "utilisateur authentifié",
+          "action": "m'abonner aux publications d'un autre utilisateur via son nom d'utilisateur",
+          "benefit": "recevoir ses articles dans mon fil d'actualités personnalisé",
+          "source": {
+            "type": "controller",
+            "name": "FollowProfileController",
+            "source_file": "/input/src/Controller/Profile/FollowProfileController.php"
+          },
+          "test_files": [
+            "/output/test/profiles/follow-profile.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "POST /api/profiles/{username}/follow par un utilisateur authentifié enregistre le suivi et retourne 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Suivre un profil déjà suivi est idempotent (pas d'erreur ni de doublon)",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Une requête non authentifiée est rejetée",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-UnfollowProfileController",
+          "title": "Ne plus suivre un utilisateur",
+          "persona": "utilisateur authentifié",
+          "action": "me désabonner des publications d'un utilisateur que je suivais",
+          "benefit": "personnaliser mon fil d'actualités en retirant les auteurs qui ne m'intéressent plus",
+          "source": {
+            "type": "controller",
+            "name": "UnfollowProfileController",
+            "source_file": "/input/src/Controller/Profile/UnfollowProfileController.php"
+          },
+          "test_files": [
+            "/output/test/profiles/unfollow-profile.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "DELETE /api/profiles/{username}/follow retire le suivi pour l'utilisateur authentifié et retourne 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Se désabonner d'un profil non suivi est géré sans erreur",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Une requête non authentifiée est rejetée",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        }
+      ]
+    },
+    {
+      "name": "user-authentication",
+      "display_name": "Gestion des utilisateurs et authentification",
+      "stories": [
+        {
+          "id": "story-controller-RegisterController",
+          "title": "Créer un compte sur la plateforme",
+          "persona": "visiteur",
+          "action": "m'inscrire en fournissant un email, un nom d'utilisateur et un mot de passe",
+          "benefit": "accéder aux fonctionnalités réservées aux utilisateurs authentifiés (écriture, commentaires, favoris)",
+          "source": {
+            "type": "controller",
+            "name": "RegisterController",
+            "source_file": "/input/src/Controller/Registration/RegisterController.php"
+          },
+          "test_files": [
+            "/output/test/registration/register.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "POST /api/users avec des identifiants valides crée le compte avec un mot de passe haché et retourne 201",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Un email déjà utilisé retourne une erreur de validation",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Un nom d'utilisateur déjà utilisé retourne une erreur de validation",
+              "implemented": false
+            },
+            {
+              "id": "ac-004",
+              "description": "Les champs obligatoires (email, username, password) sont imposés par la validation",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "medium",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-LoginController",
+          "title": "Se connecter à la plateforme",
+          "persona": "utilisateur",
+          "action": "m'authentifier avec mon email et mon mot de passe pour obtenir un token JWT",
+          "benefit": "accéder à toutes les fonctionnalités protégées de la plateforme",
+          "source": {
+            "type": "controller",
+            "name": "LoginController",
+            "source_file": "/input/src/Controller/Security/LoginController.php"
+          },
+          "test_files": [
+            "/output/test/security/login.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "POST /api/users/login avec des identifiants valides retourne un token JWT et 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Des identifiants incorrects retournent une erreur 401",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Des champs manquants (email ou password) sont rejetés par la validation",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-GetUserController",
+          "title": "Consulter mon profil connecté",
+          "persona": "utilisateur authentifié",
+          "action": "récupérer mes informations complètes de compte (email, token, bio, image) via mon JWT",
+          "benefit": "afficher et vérifier les données associées à mon compte sans parcourir les profils publics",
+          "source": {
+            "type": "controller",
+            "name": "GetUserController",
+            "source_file": "/input/src/Controller/User/GetUserController.php"
+          },
+          "test_files": [
+            "/output/test/users/get-user.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "GET /api/user avec un JWT valide retourne le profil complet (email, token, bio, image) via le groupe de sérialisation 'me' avec 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Une requête non authentifiée retourne une erreur 401",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-controller-UpdateUserController",
+          "title": "Mettre à jour mon profil utilisateur",
+          "persona": "utilisateur authentifié",
+          "action": "modifier partiellement mon email, nom d'utilisateur, biographie ou image de profil",
+          "benefit": "maintenir mes informations personnelles à jour sur la plateforme",
+          "source": {
+            "type": "controller",
+            "name": "UpdateUserController",
+            "source_file": "/input/src/Controller/User/UpdateUserController.php"
+          },
+          "test_files": [
+            "/output/test/users/update-user.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "PUT /api/user avec des données valides met à jour le profil et retourne 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Des valeurs invalides (email mal formé, username trop long, URL d'image invalide) sont rejetées par la validation",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Une requête non authentifiée est refusée avec 401",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "medium",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-User",
+          "title": "Garantir l'intégrité des données d'un utilisateur",
+          "persona": "système",
+          "action": "valider et persister les données d'un utilisateur avec ses contraintes métier et ses relations",
+          "benefit": "assurer la sécurité, l'unicité et la cohérence des comptes utilisateurs dans la plateforme",
+          "source": {
+            "type": "entity",
+            "name": "User",
+            "source_file": "/input/src/Entity/User.php"
+          },
+          "test_files": [
+            "/output/test/models/user.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "Le champ 'email' ne peut pas être vide (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "Le champ 'email' doit respecter le format d'adresse email valide (Email)",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "Le champ 'email' doit être unique en base de données (UniqueEntity)",
+              "implemented": false
+            },
+            {
+              "id": "ac-004",
+              "description": "Le champ 'password' ne peut pas être vide (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-005",
+              "description": "Le champ 'password' doit comporter au minimum 8 caractères (Length min=8)",
+              "implemented": false
+            },
+            {
+              "id": "ac-006",
+              "description": "Le champ 'username' ne peut pas être vide (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-007",
+              "description": "Le champ 'username' doit avoir entre 1 et 20 caractères (Length min=1, max=20)",
+              "implemented": false
+            },
+            {
+              "id": "ac-008",
+              "description": "Le champ 'username' doit être unique en base de données (UniqueEntity)",
+              "implemented": false
+            },
+            {
+              "id": "ac-009",
+              "description": "Le champ 'image' est optionnel mais doit être une URL valide s'il est renseigné (Url)",
+              "implemented": false
+            },
+            {
+              "id": "ac-010",
+              "description": "Un utilisateur peut suivre d'autres utilisateurs (ManyToMany auto-référentiel → followed)",
+              "implemented": false
+            },
+            {
+              "id": "ac-011",
+              "description": "Un utilisateur peut avoir des abonnés (ManyToMany auto-référentiel → followers)",
+              "implemented": false
+            },
+            {
+              "id": "ac-012",
+              "description": "Un utilisateur peut mettre des articles en favori (ManyToMany → Article via favorites)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "high",
+          "feedback_history": []
+        }
+      ]
+    },
+    {
+      "name": "tag-management",
+      "display_name": "Gestion des tags",
+      "stories": [
+        {
+          "id": "story-controller-GetTagsListController",
+          "title": "Consulter la liste de tous les tags disponibles",
+          "persona": "visiteur",
+          "action": "récupérer l'ensemble des tags utilisés sur la plateforme",
+          "benefit": "explorer et filtrer les articles par centres d'intérêt sans avoir à me connecter",
+          "source": {
+            "type": "controller",
+            "name": "GetTagsListController",
+            "source_file": "/input/src/Controller/Tag/GetTagsListController.php"
+          },
+          "test_files": [
+            "/output/test/tags/get-tags-list.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "GET /api/tags retourne tous les tags disponibles sans authentification avec 200",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "La réponse est une liste plate (tableau) de noms de tags",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-Tag",
+          "title": "Garantir l'unicité et l'intégrité des tags",
+          "persona": "système",
+          "action": "valider et persister les données d'un tag avec sa contrainte d'unicité",
+          "benefit": "éviter les doublons de tags et garantir la cohérence de la taxonomie de la plateforme",
+          "source": {
+            "type": "entity",
+            "name": "Tag",
+            "source_file": "/input/src/Entity/Tag.php"
+          },
+          "test_files": [
+            "/output/test/models/tag.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "Le champ 'name' doit être unique en base de données (UniqueEntity)",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "La création d'un tag avec un nom déjà existant est rejetée au niveau entité",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_stories": 23,
+    "by_status": {
+      "pending": 23,
+      "in_progress": 0,
+      "done": 0
+    }
+  }
+}

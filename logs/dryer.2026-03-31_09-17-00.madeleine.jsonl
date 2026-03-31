@@ -1,0 +1,6 @@
+{"ts":1774948620879,"type":"run_started","agentType":"dryer","name":"madeleine"}
+{"ts":1774948620882,"type":"assistant_text","text":"Found 32 source files to analyze"}
+{"ts":1774948620885,"type":"tool_use","tool":"query","input":{"prompt":"Tu es un expert en refactoring et en principes DRY (Don't Repeat Yourself).\n\nAnalyse les fichiers source suivants d'un projet NestJS et identifie:\n\n1. **Code dupliqué** - Blocs de code identiques ou t..."}}
+{"ts":1774948684094,"type":"assistant_text","text":"# Rapport d'analyse DRY — Projet NestJS\n\n---\n\n## 🔴 Duplications Critiques\n\n### 1. Formatage de la réponse Article (×4)\n\n**Fichier :** `src/articles/articles.service.ts` — lignes ~53, ~80, ~116, ~172\n\nLe même objet de réponse est reconstruit manuellement dans `create`, `findBySlug`, `findAll` et `update` :\n\n```typescript\n// Répété 4 fois, avec de légères variations\n{\n  slug: article.slug,\n  title: article.title,\n  description: article.description,\n  body: article.body,\n  tagList: article.tags.ma"}
+{"ts":1774948684851,"type":"assistant_text","text":"Report written to /output/dry-hints.md"}
+{"ts":1774948684851,"type":"run_completed","status":"success","summary":"Found DRY hints in 32 files","durationMs":63972}

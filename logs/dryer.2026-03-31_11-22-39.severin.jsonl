@@ -1,0 +1,6 @@
+{"ts":1774956159056,"type":"run_started","agentType":"dryer","name":"severin"}
+{"ts":1774956159058,"type":"assistant_text","text":"Found 38 source files to analyze"}
+{"ts":1774956159061,"type":"tool_use","tool":"query","input":{"prompt":"Tu es un expert en refactoring et en principes DRY (Don't Repeat Yourself).\n\nAnalyse les fichiers source suivants d'un projet NestJS et identifie:\n\n1. **Code dupliqué** - Blocs de code identiques ou t..."}}
+{"ts":1774956225505,"type":"assistant_text","text":"# Rapport d'analyse DRY — Projet NestJS\n\n---\n\n## 1. 🔴 Duplication critique : Formatage de la réponse article\n\n**Sévérité : Haute | Occurrences : 6**\n\nLe même objet de réponse article est construit manuellement dans **6 endroits différents**.\n\n### Fichiers concernés\n\n| Fichier | Méthode | Ligne approx. |\n|---|---|---|\n| `articles/articles.service.ts` | `create()` | ~52–62 |\n| `articles/articles.service.ts` | `findBySlug()` | ~78–88 |\n| `articles/articles.service.ts` | `findAll()` | ~122–132 |\n| "}
+{"ts":1774956226130,"type":"assistant_text","text":"Report written to /output/dry-hints.md"}
+{"ts":1774956226131,"type":"run_completed","status":"success","summary":"Found DRY hints in 38 files","durationMs":67075}

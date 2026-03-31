@@ -1,0 +1,219 @@
+{
+  "generated_at": "2026-03-31T08:03:00.377Z",
+  "total_items": 23,
+  "order": [
+    {
+      "type": "entity",
+      "name": "Tag",
+      "level": 0,
+      "depends_on": [],
+      "reason": "Base entity (no dependencies)"
+    },
+    {
+      "type": "entity",
+      "name": "Article",
+      "level": 1,
+      "depends_on": [
+        "User",
+        "Tag",
+        "User"
+      ],
+      "reason": "Depends on: User, Tag, User"
+    },
+    {
+      "type": "entity",
+      "name": "User",
+      "level": 2,
+      "depends_on": [
+        "Article"
+      ],
+      "reason": "Depends on: Article"
+    },
+    {
+      "type": "entity",
+      "name": "Comment",
+      "level": 3,
+      "depends_on": [
+        "User",
+        "Article"
+      ],
+      "reason": "Depends on: User, Article"
+    },
+    {
+      "type": "controller",
+      "name": "LoginController",
+      "level": 4,
+      "depends_on": [],
+      "reason": "No entity dependencies"
+    },
+    {
+      "type": "controller",
+      "name": "GetTagsListController",
+      "level": 4,
+      "depends_on": [
+        "Tag"
+      ],
+      "reason": "Uses: Tag"
+    },
+    {
+      "type": "controller",
+      "name": "DeleteArticleController",
+      "level": 5,
+      "depends_on": [
+        "Article"
+      ],
+      "reason": "Uses: Article"
+    },
+    {
+      "type": "controller",
+      "name": "GetArticlesListController",
+      "level": 5,
+      "depends_on": [
+        "Article"
+      ],
+      "reason": "Uses: Article"
+    },
+    {
+      "type": "controller",
+      "name": "GetOneArticleController",
+      "level": 5,
+      "depends_on": [
+        "Article"
+      ],
+      "reason": "Uses: Article"
+    },
+    {
+      "type": "controller",
+      "name": "UpdateArticleController",
+      "level": 5,
+      "depends_on": [
+        "Article"
+      ],
+      "reason": "Uses: Article"
+    },
+    {
+      "type": "controller",
+      "name": "FollowProfileController",
+      "level": 6,
+      "depends_on": [
+        "User"
+      ],
+      "reason": "Uses: User"
+    },
+    {
+      "type": "controller",
+      "name": "GetProfileController",
+      "level": 6,
+      "depends_on": [
+        "User"
+      ],
+      "reason": "Uses: User"
+    },
+    {
+      "type": "controller",
+      "name": "UnfollowProfileController",
+      "level": 6,
+      "depends_on": [
+        "User"
+      ],
+      "reason": "Uses: User"
+    },
+    {
+      "type": "controller",
+      "name": "GetUserController",
+      "level": 6,
+      "depends_on": [
+        "User"
+      ],
+      "reason": "Uses: User"
+    },
+    {
+      "type": "controller",
+      "name": "UpdateUserController",
+      "level": 6,
+      "depends_on": [
+        "User"
+      ],
+      "reason": "Uses: User"
+    },
+    {
+      "type": "controller",
+      "name": "RegisterController",
+      "level": 6,
+      "depends_on": [
+        "User"
+      ],
+      "reason": "Uses: User"
+    },
+    {
+      "type": "controller",
+      "name": "CreateArticleController",
+      "level": 6,
+      "depends_on": [
+        "Article",
+        "User"
+      ],
+      "reason": "Uses: Article, User"
+    },
+    {
+      "type": "controller",
+      "name": "FavoriteArticleController",
+      "level": 6,
+      "depends_on": [
+        "Article",
+        "User"
+      ],
+      "reason": "Uses: Article, User"
+    },
+    {
+      "type": "controller",
+      "name": "UnfavoriteArticleController",
+      "level": 6,
+      "depends_on": [
+        "Article",
+        "User"
+      ],
+      "reason": "Uses: Article, User"
+    },
+    {
+      "type": "controller",
+      "name": "GetArticlesFeedController",
+      "level": 6,
+      "depends_on": [
+        "Article",
+        "User"
+      ],
+      "reason": "Uses: Article, User"
+    },
+    {
+      "type": "controller",
+      "name": "DeleteCommentController",
+      "level": 7,
+      "depends_on": [
+        "Comment"
+      ],
+      "reason": "Uses: Comment"
+    },
+    {
+      "type": "controller",
+      "name": "GetCommentsListController",
+      "level": 7,
+      "depends_on": [
+        "Article",
+        "Comment"
+      ],
+      "reason": "Uses: Article, Comment"
+    },
+    {
+      "type": "controller",
+      "name": "CreateCommentController",
+      "level": 7,
+      "depends_on": [
+        "Article",
+        "Comment",
+        "User"
+      ],
+      "reason": "Uses: Article, Comment, User"
+    }
+  ]
+}

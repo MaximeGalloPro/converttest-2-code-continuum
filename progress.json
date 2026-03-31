@@ -1,0 +1,98 @@
+{
+  "controllers": {
+    "CreateArticleController": {
+      "test_file": "/output/test/articles/create-article.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "DeleteArticleController": {
+      "test_file": "/output/test/articles/delete-article.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "FavoriteArticleController": {
+      "test_file": "/output/test/articles/favorite-article.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "UnfavoriteArticleController": {
+      "test_file": "/output/test/articles/unfavorite-article.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "GetArticlesListController": {
+      "test_file": "/output/test/articles/get-articles-list.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "GetArticlesFeedController": {
+      "test_file": "/output/test/articles/get-articles-feed.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "GetOneArticleController": {
+      "test_file": "/output/test/articles/get-one-article.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "UpdateArticleController": {
+      "test_file": "/output/test/articles/update-article.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "CreateCommentController": {
+      "test_file": "/output/test/comments/create-comment.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "DeleteCommentController": {
+      "test_file": "/output/test/comments/delete-comment.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "GetCommentsListController": {
+      "test_file": "/output/test/comments/get-comments-list.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "FollowProfileController": {
+      "test_file": "/output/test/profiles/follow-profile.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "GetProfileController": {
+      "test_file": "/output/test/profiles/get-profile.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "UnfollowProfileController": {
+      "test_file": "/output/test/profiles/unfollow-profile.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "GetUserController": {
+      "test_file": "/output/test/users/get-user.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "UpdateUserController": {
+      "test_file": "/output/test/users/update-user.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "RegisterController": {
+      "test_file": "/output/test/registration/register.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "LoginController": {
+      "test_file": "/output/test/security/login.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "GetTagsListController": {
+      "test_file": "/output/test/tags/get-tags-list.e2e-spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    }
+  },
+  "entities": {
+    "User": {
+      "test_file": "/output/test/models/user.spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "Article": {
+      "test_file": "/output/test/models/article.spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "Comment": {
+      "test_file": "/output/test/models/comment.spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    },
+    "Tag": {
+      "test_file": "/output/test/models/tag.spec.ts",
+      "generated_at": "2026-03-31T00:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+{"ts":1774956804472,"type":"run_started","agentType":"coder-LoginController","name":"gino"}
+{"ts":1774956804475,"type":"error","error":"Cannot read properties of undefined (reading 'join')"}
+{"ts":1774956804476,"type":"run_completed","status":"failed","summary":"Cannot read properties of undefined (reading 'join')","durationMs":4}

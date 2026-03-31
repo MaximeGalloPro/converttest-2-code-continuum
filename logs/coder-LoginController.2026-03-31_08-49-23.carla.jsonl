@@ -1,0 +1,3 @@
+{"ts":1774946963307,"type":"run_started","agentType":"coder-LoginController","name":"carla"}
+{"ts":1774946963308,"type":"error","error":"Cannot read properties of undefined (reading 'join')"}
+{"ts":1774946963308,"type":"run_completed","status":"failed","summary":"Cannot read properties of undefined (reading 'join')","durationMs":1}

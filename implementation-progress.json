@@ -1,0 +1,213 @@
+{
+  "controllers": {
+    "GetTagsListController": {
+      "source_file": "/input/src/Controller/Tag/GetTagsListController.php",
+      "implementation_file": "/output/src/gettagslist/gettagslist.controller.ts",
+      "implemented_at": "2026-03-31T08:53:19.437Z",
+      "implemented_by": "raffaele",
+      "tests_passing": 4,
+      "tests_total": 4,
+      "verified_at": "2026-03-31T11:09:32.703Z"
+    },
+    "DeleteArticleController": {
+      "source_file": "/input/src/Controller/Article/DeleteArticleController.php",
+      "implementation_file": "/output/src/deletearticle/deletearticle.controller.ts",
+      "implemented_at": "2026-03-31T09:00:23.504Z",
+      "implemented_by": "yvonne",
+      "tests_passing": 4,
+      "tests_total": 4,
+      "verified_at": "2026-03-31T11:17:34.705Z"
+    },
+    "GetArticlesListController": {
+      "source_file": "/input/src/Controller/Article/GetArticlesListController.php",
+      "implementation_file": "/output/src/getarticleslist/getarticleslist.controller.ts",
+      "implemented_at": "2026-03-31T09:03:53.961Z",
+      "implemented_by": "georges",
+      "tests_passing": 6,
+      "tests_total": 6,
+      "verified_at": "2026-03-31T11:18:40.869Z"
+    },
+    "GetOneArticleController": {
+      "source_file": "/input/src/Controller/Article/GetOneArticleController.php",
+      "implementation_file": "/output/src/getonearticle/getonearticle.controller.ts",
+      "implemented_at": "2026-03-31T09:07:03.866Z",
+      "implemented_by": "gino",
+      "tests_passing": 3,
+      "tests_total": 3,
+      "verified_at": "2026-03-31T11:19:12.627Z"
+    },
+    "UpdateArticleController": {
+      "source_file": "/input/src/Controller/Article/UpdateArticleController.php",
+      "implementation_file": "/output/src/updatearticle/updatearticle.controller.ts",
+      "implemented_at": "2026-03-31T09:11:47.741Z",
+      "implemented_by": "emile",
+      "tests_passing": 5,
+      "tests_total": 5,
+      "verified_at": "2026-03-31T11:19:46.863Z"
+    },
+    "FollowProfileController": {
+      "source_file": "/input/src/Controller/Profile/FollowProfileController.php",
+      "implementation_file": "/output/src/followprofile/followprofile.controller.ts",
+      "implemented_at": "2026-03-31T09:17:00.879Z",
+      "implemented_by": "balthasar",
+      "tests_passing": 4,
+      "tests_total": 4,
+      "verified_at": "2026-03-31T11:20:48.263Z"
+    },
+    "GetProfileController": {
+      "source_file": "/input/src/Controller/Profile/GetProfileController.php",
+      "implementation_file": "/output/src/getprofile/getprofile.controller.ts",
+      "implemented_at": "2026-03-31T09:21:03.964Z",
+      "implemented_by": "corentin",
+      "tests_passing": 5,
+      "tests_total": 5,
+      "verified_at": "2026-03-31T11:21:24.048Z"
+    },
+    "UnfollowProfileController": {
+      "source_file": "/input/src/Controller/Profile/UnfollowProfileController.php",
+      "implementation_file": "/output/src/unfollowprofile/unfollowprofile.controller.ts",
+      "implemented_at": "2026-03-31T09:24:46.091Z",
+      "implemented_by": "maria",
+      "tests_passing": 4,
+      "tests_total": 4,
+      "verified_at": "2026-03-31T11:22:05.785Z"
+    },
+    "GetUserController": {
+      "source_file": "/input/src/Controller/User/GetUserController.php",
+      "implementation_file": "/output/src/getuser/getuser.controller.ts",
+      "implemented_at": "2026-03-31T09:29:03.962Z",
+      "implemented_by": "tanguy",
+      "tests_passing": 4,
+      "tests_total": 4,
+      "verified_at": "2026-03-31T11:22:39.055Z"
+    },
+    "UpdateUserController": {
+      "source_file": "/input/src/Controller/User/UpdateUserController.php",
+      "implementation_file": "/output/src/updateuser/updateuser.controller.ts",
+      "implemented_at": "2026-03-31T09:34:32.541Z",
+      "implemented_by": "thierry",
+      "tests_passing": 6,
+      "tests_total": 6,
+      "verified_at": "2026-03-31T11:24:24.556Z"
+    },
+    "RegisterController": {
+      "source_file": "/input/src/Controller/Registration/RegisterController.php",
+      "implementation_file": "/output/src/register/register.controller.ts",
+      "implemented_at": "2026-03-31T09:42:11.215Z",
+      "implemented_by": "alessia",
+      "tests_passing": 8,
+      "tests_total": 8,
+      "verified_at": "2026-03-31T11:25:08.791Z"
+    },
+    "CreateArticleController": {
+      "source_file": "/input/src/Controller/Article/CreateArticleController.php",
+      "implementation_file": "/output/src/createarticle/createarticle.controller.ts",
+      "implemented_at": "2026-03-31T09:48:57.672Z",
+      "implemented_by": "odette",
+      "tests_passing": 3,
+      "tests_total": 3,
+      "verified_at": "2026-03-31T11:26:05.998Z"
+    },
+    "FavoriteArticleController": {
+      "source_file": "/input/src/Controller/Article/FavoriteArticleController.php",
+      "implementation_file": "/output/src/favoritearticle/favoritearticle.controller.ts",
+      "implemented_at": "2026-03-31T09:54:50.410Z",
+      "implemented_by": "fernand",
+      "tests_passing": 4,
+      "tests_total": 4,
+      "verified_at": "2026-03-31T11:26:48.105Z"
+    },
+    "UnfavoriteArticleController": {
+      "source_file": "/input/src/Controller/Article/UnfavoriteArticleController.php",
+      "implementation_file": "/output/src/unfavoritearticle/unfavoritearticle.controller.ts",
+      "implemented_at": "2026-03-31T09:59:27.035Z",
+      "implemented_by": "justine",
+      "tests_passing": 3,
+      "tests_total": 3,
+      "verified_at": "2026-03-31T11:27:33.402Z"
+    },
+    "GetArticlesFeedController": {
+      "source_file": "/input/src/Controller/Article/GetArticlesFeedController.php",
+      "implementation_file": "/output/src/getarticlesfeed/getarticlesfeed.controller.ts",
+      "implemented_at": "2026-03-31T09:59:29.629Z",
+      "implemented_by": "camille",
+      "tests_passing": 4,
+      "tests_total": 4,
+      "verified_at": "2026-03-31T11:28:33.764Z"
+    },
+    "DeleteCommentController": {
+      "source_file": "/input/src/Controller/Comment/DeleteCommentController.php",
+      "implementation_file": "/output/src/deletecomment/deletecomment.controller.ts",
+      "implemented_at": "2026-03-31T09:59:32.379Z",
+      "implemented_by": "adele",
+      "tests_passing": 3,
+      "tests_total": 3,
+      "verified_at": "2026-03-31T11:30:14.184Z"
+    },
+    "GetCommentsListController": {
+      "source_file": "/input/src/Controller/Comment/GetCommentsListController.php",
+      "implementation_file": "/output/src/getcommentslist/getcommentslist.controller.ts",
+      "implemented_at": "2026-03-31T09:59:37.403Z",
+      "implemented_by": "jacques",
+      "tests_passing": 4,
+      "tests_total": 4,
+      "verified_at": "2026-03-31T11:30:51.332Z"
+    },
+    "CreateCommentController": {
+      "source_file": "/input/src/Controller/Comment/CreateCommentController.php",
+      "implementation_file": "/output/src/createcomment/createcomment.controller.ts",
+      "implemented_at": "2026-03-31T09:59:40.242Z",
+      "implemented_by": "loic",
+      "tests_passing": 4,
+      "tests_total": 4,
+      "verified_at": "2026-03-31T11:31:44.399Z"
+    },
+    "LoginController": {
+      "source_file": "/input/src/Controller/Security/LoginController.php",
+      "implementation_file": "/output/src/login/login.controller.ts",
+      "implemented_at": "2026-03-31T11:45:39.455Z",
+      "implemented_by": "sebastien",
+      "verified_at": "2026-03-31T11:45:41.302Z",
+      "tests_passing": 6,
+      "tests_total": 6
+    }
+  },
+  "entities": {
+    "Tag": {
+      "source_file": "/input/src/Entity/Tag.php",
+      "implementation_file": "/output/src/entities/tag/",
+      "implemented_at": "2026-03-31T10:31:24.894Z",
+      "implemented_by": "lucia",
+      "tests_passing": 3,
+      "tests_total": 3,
+      "verified_at": "2026-03-31T10:54:03.240Z"
+    },
+    "Article": {
+      "source_file": "/input/src/Entity/Article.php",
+      "implementation_file": "/output/src/entities/article/",
+      "implemented_at": "2026-03-31T08:39:04.927Z",
+      "implemented_by": "colette",
+      "tests_passing": 9,
+      "tests_total": 9,
+      "verified_at": "2026-03-31T10:33:44.624Z"
+    },
+    "User": {
+      "source_file": "/input/src/Entity/User.php",
+      "implementation_file": "/output/src/entities/user/",
+      "implemented_at": "2026-03-31T11:03:43.833Z",
+      "implemented_by": "maurice",
+      "tests_passing": 14,
+      "tests_total": 14,
+      "verified_at": "2026-03-31T11:16:16.234Z"
+    },
+    "Comment": {
+      "source_file": "/input/src/Entity/Comment.php",
+      "implementation_file": "/output/src/entities/comment/",
+      "implemented_at": "2026-03-31T11:07:31.136Z",
+      "implemented_by": "enora",
+      "tests_passing": 3,
+      "tests_total": 3,
+      "verified_at": "2026-03-31T11:16:59.345Z"
+    }
+  }
+}

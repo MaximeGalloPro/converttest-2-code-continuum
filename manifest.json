@@ -1,0 +1,309 @@
+{
+  "source": "/input",
+  "language": "php",
+  "framework": "symfony",
+  "controllers": [
+    {
+      "name": "CreateArticleController",
+      "source_file": "/input/src/Controller/Article/CreateArticleController.php",
+      "description": "Tests the article creation endpoint (POST /api/articles), verifying that authenticated users can create articles with valid data, that form validation rejects incomplete payloads, and that unauthenticated requests are denied with 403.",
+      "routes": [
+        { "method": "POST", "path": "/api/articles", "action": "__invoke", "route_name": "api_articles_post" }
+      ],
+      "models_used": ["Article", "User"],
+      "test_file": "/output/test/articles/create-article.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "DeleteArticleController",
+      "source_file": "/input/src/Controller/Article/DeleteArticleController.php",
+      "description": "Tests the article deletion endpoint (DELETE /api/articles/{slug}), ensuring only the article author can delete it, that non-authors receive a 403, and that the resource is properly removed from the database.",
+      "routes": [
+        { "method": "DELETE", "path": "/api/articles/{slug}", "action": "__invoke", "route_name": "api_articles_delete" }
+      ],
+      "models_used": ["Article"],
+      "test_file": "/output/test/articles/delete-article.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "FavoriteArticleController",
+      "source_file": "/input/src/Controller/Article/FavoriteArticleController.php",
+      "description": "Tests adding an article to favorites (POST /api/articles/{slug}/favorite), checking that authenticated users can favorite an article, that duplicate favorites are handled idempotently, and that unauthenticated requests are rejected.",
+      "routes": [
+        { "method": "POST", "path": "/api/articles/{slug}/favorite", "action": "__invoke", "route_name": "api_article_favorite" }
+      ],
+      "models_used": ["Article", "User"],
+      "test_file": "/output/test/articles/favorite-article.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "UnfavoriteArticleController",
+      "source_file": "/input/src/Controller/Article/UnfavoriteArticleController.php",
+      "description": "Tests removing an article from favorites (DELETE /api/articles/{slug}/favorite), verifying that authenticated users can unfavorite an article they previously favorited and that the response returns the updated article payload.",
+      "routes": [
+        { "method": "DELETE", "path": "/api/articles/{slug}/favorite", "action": "__invoke", "route_name": "api_article_unfavorite" }
+      ],
+      "models_used": ["Article", "User"],
+      "test_file": "/output/test/articles/unfavorite-article.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "GetArticlesListController",
+      "source_file": "/input/src/Controller/Article/GetArticlesListController.php",
+      "description": "Tests the article listing endpoint (GET /api/articles) with optional filters by tag, author, and favorited user, verifying pagination (limit/offset), correct article counts, and public accessibility without authentication.",
+      "routes": [
+        { "method": "GET", "path": "/api/articles", "action": "__invoke", "route_name": "api_articles_list" }
+      ],
+      "models_used": ["Article"],
+      "test_file": "/output/test/articles/get-articles-list.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "GetArticlesFeedController",
+      "source_file": "/input/src/Controller/Article/GetArticlesFeedController.php",
+      "description": "Tests the personalized feed endpoint (GET /api/articles/feed) for authenticated users, ensuring only articles from followed authors are returned, that pagination works correctly, and that unauthenticated access is denied.",
+      "routes": [
+        { "method": "GET", "path": "/api/articles/feed", "action": "__invoke", "route_name": "api_articles_feed" }
+      ],
+      "models_used": ["Article", "User"],
+      "test_file": "/output/test/articles/get-articles-feed.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "GetOneArticleController",
+      "source_file": "/input/src/Controller/Article/GetOneArticleController.php",
+      "description": "Tests fetching a single article by slug (GET /api/articles/{slug}), verifying the correct article is returned, that an unknown slug yields a 404, and that the endpoint is publicly accessible.",
+      "routes": [
+        { "method": "GET", "path": "/api/articles/{slug}", "action": "__invoke", "route_name": "api_articles_get" }
+      ],
+      "models_used": ["Article"],
+      "test_file": "/output/test/articles/get-one-article.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "UpdateArticleController",
+      "source_file": "/input/src/Controller/Article/UpdateArticleController.php",
+      "description": "Tests partial article updates (PUT /api/articles/{slug}), checking that only the author can modify an article, that form validation enforces required fields, and that the slug is regenerated when the title changes.",
+      "routes": [
+        { "method": "PUT", "path": "/api/articles/{slug}", "action": "__invoke", "route_name": "api_articles_put" }
+      ],
+      "models_used": ["Article"],
+      "test_file": "/output/test/articles/update-article.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "CreateCommentController",
+      "source_file": "/input/src/Controller/Comment/CreateCommentController.php",
+      "description": "Tests comment creation on an article (POST /api/articles/{slug}/comments), verifying that authenticated users can post a comment with a non-blank body, that validation rejects empty body, and that unauthenticated requests receive 403.",
+      "routes": [
+        { "method": "POST", "path": "/api/articles/{slug}/comments", "action": "__invoke", "route_name": "api_comment_post" }
+      ],
+      "models_used": ["Article", "Comment", "User"],
+      "test_file": "/output/test/comments/create-comment.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "DeleteCommentController",
+      "source_file": "/input/src/Controller/Comment/DeleteCommentController.php",
+      "description": "Tests comment deletion (DELETE /api/articles/{slug}/comments/{id}), ensuring only the comment author can delete it, that non-authors receive a 403, and that the comment is effectively removed (204 No Content).",
+      "routes": [
+        { "method": "DELETE", "path": "/api/articles/{slug}/comments/{id}", "action": "__invoke", "route_name": "api_comments_delete" }
+      ],
+      "models_used": ["Comment"],
+      "test_file": "/output/test/comments/delete-comment.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "GetCommentsListController",
+      "source_file": "/input/src/Controller/Comment/GetCommentsListController.php",
+      "description": "Tests retrieving all comments for an article (GET /api/articles/{slug}/comments), verifying that the list is returned publicly, that only comments belonging to the requested article are included, and that a 404 is returned for an unknown slug.",
+      "routes": [
+        { "method": "GET", "path": "/api/articles/{slug}/comments", "action": "__invoke", "route_name": "api_comments_list" }
+      ],
+      "models_used": ["Article", "Comment"],
+      "test_file": "/output/test/comments/get-comments-list.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "FollowProfileController",
+      "source_file": "/input/src/Controller/Profile/FollowProfileController.php",
+      "description": "Tests the follow action (POST /api/profiles/{username}/follow), verifying that an authenticated user can follow another user, that following an already-followed profile is idempotent, and that unauthenticated requests are rejected.",
+      "routes": [
+        { "method": "POST", "path": "/api/profiles/{username}/follow", "action": "__invoke", "route_name": "api_profiles_follow" }
+      ],
+      "models_used": ["User"],
+      "test_file": "/output/test/profiles/follow-profile.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "GetProfileController",
+      "source_file": "/input/src/Controller/Profile/GetProfileController.php",
+      "description": "Tests the public profile retrieval endpoint (GET /api/profiles/{username}), verifying that profile data is returned for an existing username and that a 404 is raised for an unknown username.",
+      "routes": [
+        { "method": "GET", "path": "/api/profiles/{username}", "action": "__invoke", "route_name": "api_profiles_get" }
+      ],
+      "models_used": ["User"],
+      "test_file": "/output/test/profiles/get-profile.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "UnfollowProfileController",
+      "source_file": "/input/src/Controller/Profile/UnfollowProfileController.php",
+      "description": "Tests the unfollow action (DELETE /api/profiles/{username}/follow), ensuring authenticated users can unfollow a previously followed profile, that unfollowing a non-followed user is handled gracefully, and that unauthenticated requests are rejected.",
+      "routes": [
+        { "method": "DELETE", "path": "/api/profiles/{username}/follow", "action": "__invoke", "route_name": "api_profiles_unfollow" }
+      ],
+      "models_used": ["User"],
+      "test_file": "/output/test/profiles/unfollow-profile.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "GetUserController",
+      "source_file": "/input/src/Controller/User/GetUserController.php",
+      "description": "Tests retrieving the currently authenticated user (GET /api/user), checking that the full user profile (including email and token fields via the 'me' serializer group) is returned for a valid JWT and that unauthenticated requests receive a 401.",
+      "routes": [
+        { "method": "GET", "path": "/api/user", "action": "__invoke", "route_name": "api_user_get" }
+      ],
+      "models_used": ["User"],
+      "test_file": "/output/test/users/get-user.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "UpdateUserController",
+      "source_file": "/input/src/Controller/User/UpdateUserController.php",
+      "description": "Tests partial user profile updates (PUT /api/user), verifying that authenticated users can update their email, username, bio, and image, that form validation rejects invalid values, and that unauthenticated requests are denied.",
+      "routes": [
+        { "method": "PUT", "path": "/api/user", "action": "__invoke", "route_name": "api_users_put" }
+      ],
+      "models_used": ["User"],
+      "test_file": "/output/test/users/update-user.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "RegisterController",
+      "source_file": "/input/src/Controller/Registration/RegisterController.php",
+      "description": "Tests user registration (POST /api/users), validating that a new account is created with a hashed password when valid credentials are provided, that duplicate email or username returns validation errors, and that required fields are enforced.",
+      "routes": [
+        { "method": "POST", "path": "/api/users", "action": "__invoke", "route_name": "api_users_post" }
+      ],
+      "models_used": ["User"],
+      "test_file": "/output/test/registration/register.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "LoginController",
+      "source_file": "/input/src/Controller/Security/LoginController.php",
+      "description": "Tests the login endpoint (POST /api/users/login) handled by Symfony's security layer, verifying that valid credentials return a JWT token, that wrong credentials yield a 401, and that missing fields are rejected.",
+      "routes": [
+        { "method": "POST", "path": "/api/users/login", "action": "__invoke", "route_name": "api_users_login" }
+      ],
+      "test_file": "/output/test/security/login.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "GetTagsListController",
+      "source_file": "/input/src/Controller/Tag/GetTagsListController.php",
+      "description": "Tests the public tags listing endpoint (GET /api/tags), verifying that all available tags are returned as a flat list without requiring authentication.",
+      "routes": [
+        { "method": "GET", "path": "/api/tags", "action": "__invoke", "route_name": "api_tags_list" }
+      ],
+      "models_used": ["Tag"],
+      "test_file": "/output/test/tags/get-tags-list.e2e-spec.ts",
+      "status": "pending"
+    }
+  ],
+  "entities": [
+    {
+      "name": "User",
+      "source_file": "/input/src/Entity/User.php",
+      "description": "Validates User entity constraints: email format and uniqueness, password minimum length of 8 characters, username length between 1 and 20 characters and uniqueness, optional image as valid URL, and the self-referential ManyToMany follow/follower relationships.",
+      "repository": "/input/src/Repository/UserRepository.php",
+      "columns": [
+        { "name": "id", "type": "integer", "nullable": false },
+        { "name": "email", "type": "string", "length": 255, "unique": true, "nullable": false },
+        { "name": "password", "type": "string", "length": 255, "nullable": false },
+        { "name": "username", "type": "string", "length": 255, "unique": true, "nullable": false },
+        { "name": "bio", "type": "text", "nullable": true },
+        { "name": "image", "type": "text", "nullable": true }
+      ],
+      "validations": [
+        "email:NotBlank",
+        "email:Email",
+        "email:UniqueEntity",
+        "password:NotBlank",
+        "password:Length(min=8)",
+        "username:NotBlank",
+        "username:Length(min=1, max=20)",
+        "username:UniqueEntity",
+        "image:Url"
+      ],
+      "associations": [
+        { "type": "ManyToMany", "target": "User", "field": "followed", "mapped_by": "followers" },
+        { "type": "ManyToMany", "target": "User", "field": "followers", "inversed_by": "followed" },
+        { "type": "ManyToMany", "target": "Article", "field": "favorites", "inversed_by": "favoritedBy" }
+      ],
+      "test_file": "/output/test/models/user.spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "Article",
+      "source_file": "/input/src/Entity/Article.php",
+      "description": "Validates Article entity constraints: required title, description, and body fields; auto-generated unique slug from the title via Gedmo; ManyToOne author relationship; and ManyToMany associations with Tag (cascade persist) and User favorites.",
+      "repository": "/input/src/Repository/ArticleRepository.php",
+      "columns": [
+        { "name": "id", "type": "integer", "nullable": false },
+        { "name": "title", "type": "string", "length": 255, "nullable": false },
+        { "name": "slug", "type": "string", "length": 255, "unique": true, "nullable": false },
+        { "name": "description", "type": "text", "nullable": false },
+        { "name": "body", "type": "text", "nullable": false }
+      ],
+      "validations": [
+        "title:NotBlank",
+        "description:NotBlank",
+        "body:NotBlank",
+        "slug:UniqueEntity"
+      ],
+      "associations": [
+        { "type": "ManyToOne", "target": "User", "field": "author" },
+        { "type": "ManyToMany", "target": "Tag", "field": "tags", "cascade": ["persist"] },
+        { "type": "ManyToMany", "target": "User", "field": "favoritedBy", "mapped_by": "favorites" }
+      ],
+      "test_file": "/output/test/models/article.spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "Comment",
+      "source_file": "/input/src/Entity/Comment.php",
+      "description": "Validates Comment entity constraints: non-blank body field, ManyToOne relationship with User (author) and ManyToOne relationship with Article, and timestampable behavior inherited from Gedmo.",
+      "repository": "/input/src/Repository/CommentRepository.php",
+      "columns": [
+        { "name": "id", "type": "integer", "nullable": false },
+        { "name": "body", "type": "text", "nullable": false }
+      ],
+      "validations": [
+        "body:NotBlank"
+      ],
+      "associations": [
+        { "type": "ManyToOne", "target": "User", "field": "author" },
+        { "type": "ManyToOne", "target": "Article", "field": "article" }
+      ],
+      "test_file": "/output/test/models/comment.spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "Tag",
+      "source_file": "/input/src/Entity/Tag.php",
+      "description": "Validates Tag entity constraints: unique name field enforced by UniqueEntity, and correct string column mapping; confirms that duplicate tag names are rejected at the entity level.",
+      "repository": "/input/src/Repository/TagRepository.php",
+      "columns": [
+        { "name": "id", "type": "integer", "nullable": false },
+        { "name": "name", "type": "string", "length": 255, "unique": true, "nullable": false }
+      ],
+      "validations": [
+        "name:UniqueEntity"
+      ],
+      "test_file": "/output/test/models/tag.spec.ts",
+      "status": "pending"
+    }
+  ]
+}
